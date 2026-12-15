@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Workout dots"
+            android:textColor="@color/ink"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tap a dot to mark a workout day. Your lock screen updates by itself."
+            android:textColor="@color/mute"
+            android:textSize="15sp" />
+
+        <FrameLayout
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/phone_frame"
+            android:padding="8dp">
+
+            <com.workoutdots.DotsView
+                android:id="@+id/dots"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <Button
+            android:id="@+id/today"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="20dp"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/stats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/ink"
+            android:textSize="15sp" />
+
+        <TextView style="@style/Label" android:text="Tracking period" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/from"
+                style="@style/Chip"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/to"
+                style="@style/Chip"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView style="@style/Label" android:text="Target workout days (optional)" />
+
+        <EditText
+            android:id="@+id/goal"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:hint="e.g. 150"
+            android:inputType="number"
+            android:maxLength="4"
+            android:textColor="@color/ink"
+            android:textColorHint="@color/mute"
+            android:textSize="16sp" />
+
+        <TextView style="@style/Label" android:text="Dot colour" />
+
+        <LinearLayout
+            android:id="@+id/accents"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <TextView style="@style/Label" android:text="Background" />
+
+        <LinearLayout
+            android:id="@+id/bgs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <TextView style="@style/Label" android:text="Show on" />
+
+        <RadioGroup
+            android:id="@+id/target"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/lockOnly"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Lock screen only"
+                android:textColor="@color/ink" />
+
+            <RadioButton
+                android:id="@+id/both"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:text="Lock screen and home screen"
+                android:textColor="@color/ink" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/apply"
+            style="@style/Chip"
+            android:layout_width="match_parent"
+            android:layout_marginTop="20dp"
+            android:text="Update wallpaper now" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tip: add the “Log workout” tile to Quick Settings (pull down twice, tap the pencil) to log a workout without opening the app."
+            android:textColor="@color/mute"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>
